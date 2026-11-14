@@ -2,113 +2,107 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>中文打字練習</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
-:root{
-  --bg:#f4f1ea; --card:#ffffff; --soft:#f7f5ef; --line:#ddd8c8; --line2:#cfc9b8;
-  --ink:#1e2433; --ink2:#3b4357; --mute:#5f6677;
-  --blue:#3d56d6; --blue-d:#2f45b8; --ok:#2457e6; --bad:#d6243f; --green:#2d7a56; --amber:#a86a00;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem 1rem}
-body.sc{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
-#app{background:var(--card);border-radius:20px;padding:2rem;max-width:760px;width:100%;box-shadow:0 6px 28px rgba(60,50,20,.08);border:1px solid var(--line)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#EFE9DF;--card:#F8F4EC;--ink:#2B1D1A;--muted:#8C7B70;--line:#D6CCBD;--hl:#9A3F22;--done:#B3A593}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(17px,2vw,22px);line-height:1.6;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body.sc{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#app{position:relative;max-width:950px;width:100%;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:72px 20px 48px}
+.home{position:absolute;left:20px;top:calc(20px + env(safe-area-inset-top,0px));color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:2px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.home:hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,4vw,40px);letter-spacing:.12em;line-height:1.3;text-align:center;margin-bottom:clamp(26px,4.5vh,44px)}
+#content{flex:1;display:flex;flex-direction:column}
+/* 封面：標題＋內容整組垂直置中 */
+#app:has(#ss:not([style*="none"])){justify-content:center}
+#app:has(#ss:not([style*="none"])) #content{flex:0 0 auto}
+#app:has(#ss:not([style*="none"])) h1{font-size:clamp(34px,5.6vw,56px);margin-bottom:clamp(34px,7vh,72px)}
+#app:has(#ss:not([style*="none"])) footer{padding-top:clamp(34px,7vh,72px)}
 
-h1{font-size:24px;font-weight:700;color:var(--ink);margin-bottom:1.25rem;letter-spacing:1px}
+button{font-family:inherit;font-weight:700;border-radius:2px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
+button:disabled{cursor:not-allowed}
+button:focus-visible,.home:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn-out,button.btnp{background:var(--ink);color:var(--card);font-size:clamp(17px,2.1vw,24px);padding:14px 26px}
+button.btns2,button.btng{background:var(--card);color:var(--ink);font-size:clamp(17px,2.1vw,24px);padding:14px 26px}
+.btn-out{width:100%}
 
-/* Start Screen */
-.start-card{background:var(--soft);border-radius:16px;padding:2.5rem;text-align:center;margin-bottom:1rem;border:1px solid var(--line)}
-.start-card p{font-size:15px;color:var(--ink2);margin-bottom:1.5rem;line-height:1.8}
-.c-ok{color:var(--ok);font-weight:700}
-.c-bad{color:var(--bad);font-weight:700}
-.tog{font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:1.5rem;user-select:none}
-.tog input{accent-color:var(--blue);width:16px;height:16px}
+/* 封面 */
+.start-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.langpick{display:flex;gap:10px;justify-content:center}
+.langbtn{font-size:clamp(15px,1.7vw,18px);padding:8px 18px}
+.langbtn.on{background:var(--ink);color:var(--card)}
+#intro{font-size:clamp(20px,2.6vw,28px);line-height:1.8;color:var(--ink)}
+.c-ok{color:var(--muted);font-weight:700}
+.c-bad{color:var(--hl);font-weight:700}
+.tog{font-size:clamp(17px,2.2vw,22px);display:inline-flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.tog input{accent-color:var(--ink);width:22px;height:22px}
+#ss .btn-out{max-width:320px;margin:0 auto;display:block}
 
-/* 繁/簡選擇 */
-.langpick{display:flex;gap:12px;justify-content:center;margin-bottom:1.75rem}
-.langbtn{font-family:inherit;font-size:clamp(20px,2.6vw,26px);font-weight:700;padding:14px 28px;border-radius:14px;border:2px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.langbtn:hover{border-color:var(--blue)}
-.langbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* 練習畫面：從上方排 */
+#gs{display:flex;flex-direction:column;gap:22px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+#lessonlbl{font-family:"Noto Serif TC",serif;font-size:clamp(17px,2.1vw,22px);font-weight:700;color:var(--ink)}
+.row .tog{font-size:clamp(15px,1.8vw,19px)}
+.row .tog input{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 4px;text-align:center}
+.stn{font-family:"Noto Serif TC",serif;font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.2}
+.stl{font-size:clamp(13px,1.6vw,16px);color:var(--muted);margin-top:2px}
+.darea{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;min-height:180px}
+.dtitle:empty{display:none}
+.cw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 0}
+.ch{display:inline-flex;flex-direction:column;align-items:center;margin:2px 3px}
+.hz{font-family:'KaiTi','DFKai-SB','BiauKai','Noto Serif TC',serif;font-weight:700;font-size:clamp(28px,4.2vw,42px);line-height:1.2;padding:2px 5px;border-radius:2px;transition:color .12s,background .12s}
+body.sc .hz{font-family:'KaiTi','STKaiti','Noto Serif SC',serif}
+.py{font-size:clamp(13px,1.6vw,16px);min-height:18px;text-align:center;letter-spacing:.3px;color:var(--muted)}
+.ch.pending .hz{color:var(--ink)}
+.ch.cur .hz{color:var(--card);background:var(--hl)}
+.ch.cur .py{color:var(--hl);font-weight:700}
+.ch.correct .hz{color:var(--done)}
+.ch.correct .py{color:var(--done)}
+.ch.wrong .hz{color:var(--hl);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.ch.wrong .py{color:var(--hl)}
+.inp-wrap{position:relative}
+textarea#inp{width:100%;padding:14px 18px;font-size:clamp(20px,2.6vw,28px);border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none;resize:none;height:74px;overflow:hidden;font-family:inherit;display:block}
+textarea#inp::placeholder{color:var(--muted)}
+textarea#inp:focus{border-color:var(--ink)}
+.hint{font-size:clamp(14px,1.7vw,17px);color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:14px}
+.actions .btn-out{flex:1}
+.actions #nextbtn{flex:0 0 auto;width:auto;background:var(--card);color:var(--ink)}
 
-/* Stats bar */
-.stats{display:flex;gap:10px;margin-bottom:1rem}
-.st{flex:1;background:var(--soft);border-radius:12px;padding:12px;text-align:center;border:1px solid var(--line)}
-.stn{font-size:26px;font-weight:700;color:var(--ink)}
-.stl{font-size:11px;color:var(--mute);margin-top:2px;letter-spacing:.5px}
-
-/* Display area - KTV style (light) */
-.darea{background:#fffdf8;border-radius:14px;padding:1.5rem 1.5rem 1rem;margin-bottom:1rem;min-height:130px;border:1px solid var(--line);position:relative}
-.dtitle{font-size:12px;color:var(--blue);margin-bottom:14px;font-weight:700;letter-spacing:1px}
-.cw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 0}
-
-/* Character cells */
-.ch{display:inline-flex;flex-direction:column;align-items:center;margin:2px 3px;transition:transform .1s}
-.hz{font-size:32px;line-height:1.15;padding:2px 5px;border-radius:5px;transition:color .12s,background .12s}
-.py{font-size:11px;min-height:14px;text-align:center;letter-spacing:.3px;transition:color .12s}
-
-/* States */
-.ch.pending .hz{color:#3b4357}
-.ch.pending .py{color:#6b7385}
-
-.ch.cur .hz{color:#fff;background:var(--blue);animation:pulse .8s ease-in-out infinite}
-.ch.cur .py{color:var(--blue);font-weight:700}
-
-.ch.correct .hz{color:var(--ok)}
-.ch.correct .py{color:#7f9ae8}
-
-.ch.wrong .hz{color:var(--bad)}
-.ch.wrong .py{color:#e58a99}
-
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,86,214,.35)}50%{box-shadow:0 0 0 6px rgba(61,86,214,0)}}
-
-/* Input */
-.inp-wrap{position:relative;margin-bottom:.75rem}
-textarea#inp{width:100%;padding:14px 18px;font-size:20px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--ink);outline:none;resize:none;height:64px;overflow:hidden;font-family:inherit;display:block;transition:border-color .2s,box-shadow .2s}
-textarea#inp::placeholder{color:#8a90a0}
-textarea#inp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(61,86,214,.14)}
-.hint{font-size:12px;color:var(--mute);line-height:1.6;margin-bottom:1rem}
-
-/* Output button */
-.btn-out{width:100%;padding:14px;border-radius:12px;border:none;background:var(--blue);color:#fff;cursor:pointer;font-size:16px;font-family:inherit;font-weight:700;letter-spacing:1px;transition:opacity .2s,transform .1s,background .2s;margin-bottom:.5rem}
-.btn-out:hover:not(:disabled){background:var(--blue-d)}
-.btn-out:active:not(:disabled){transform:scale(.98)}
-.btn-out:disabled{cursor:not-allowed}
-
-/* Result */
-.rc{background:var(--soft);border-radius:16px;padding:2.5rem;text-align:center;border:1px solid var(--line)}
-.rc-label{font-size:13px;color:var(--mute);letter-spacing:1px;margin-bottom:.5rem}
-.big{font-size:64px;font-weight:700;color:var(--blue);margin:.25rem 0}
-.big span{font-size:22px;font-weight:400;color:var(--mute)}
-.enc{font-size:20px;font-weight:700;color:var(--amber);margin:1rem 0 .5rem;letter-spacing:.5px}
-.meta{font-size:14px;color:var(--mute);margin-bottom:1.5rem}
+/* 成績 */
+.rc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.rc-label{font-size:clamp(15px,1.8vw,19px);color:var(--muted)}
+.big{font-family:"Noto Serif TC",serif;font-size:clamp(56px,9vw,88px);font-weight:900;line-height:1.1;color:var(--ink)}
+.big span{font-family:"Noto Sans TC",sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:500;color:var(--muted)}
+.enc{font-size:clamp(20px,2.6vw,28px);font-weight:700;color:var(--ink)}
+.meta{font-size:clamp(15px,1.9vw,19px);color:var(--muted)}
 .meta b{color:var(--ink)}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-button.btnp{padding:12px 32px;border-radius:12px;border:none;background:var(--blue);color:#fff;cursor:pointer;font-size:15px;font-family:inherit;font-weight:700;transition:opacity .2s}
-button.btns2{padding:12px 24px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--ink2);cursor:pointer;font-size:15px;font-family:inherit;transition:background .2s}
-button.btnp:hover{opacity:.88}
-button.btns2:hover{background:#efece3}
-button.btng{background:var(--green)}
-
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
-
-/* 頁尾 */
-.foot{margin-top:1.25rem;font-size:12px;color:#7a8091;text-align:center;letter-spacing:.5px;padding-bottom:.5rem}
-
-/* ══ 封面指示字放大（教室投影用），練習畫面不變 ══ */
-#ss .start-card{padding:3rem 2rem}
-#ss .start-card p{font-size:clamp(22px,3vw,30px);line-height:1.8;color:var(--ink2);margin-bottom:2rem}
-#ss .tog{font-size:clamp(20px,2.4vw,26px);gap:12px;margin-bottom:2rem}
-#ss .tog input{width:26px;height:26px}
-#ss .btn-out{max-width:320px !important;font-size:clamp(22px,2.6vw,28px);padding:20px;border-radius:16px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;padding-top:clamp(26px,4.5vh,44px);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:640px){
+  #app{padding:16px 14px 48px}
+  .home{position:static;align-self:flex-start;margin-bottom:22px;font-size:14px}
+  #app:has(#ss:not([style*="none"])) .home{margin-bottom:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .darea,.start-card,.rc{padding:20px}
+  .actions{flex-wrap:wrap}
+  .actions #nextbtn{flex:1 1 100%}
+  .btns button{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){button,.home,.hz{transition:none}}
 </style>
 </head>
 <body>
 <div id="app">
-  <h1 data-k="title">中文打字練習 ✦</h1>
-
-  <!-- Start -->
+  <a class="home" href="https://shelleytaiwan.github.io/learning-toolkits/" data-k="back">← 返回主頁</a>
+  <h1 data-k="title">中文打字練習</h1>
+  <div id="content">
   <div id="ss">
     <div class="start-card">
       <div class="langpick">
@@ -116,16 +110,15 @@ button.btng{background:var(--green)}
         <button class="langbtn" id="lb-sc" onclick="setLang('sc')">简体中文</button>
       </div>
       <p id="intro"></p>
-      <label class="tog"><input type="checkbox" id="pyck" checked> <span data-k="pyshow"></span></label><br>
-      <button class="btn-out" id="startbtn" data-k="start" style="max-width:220px;margin:0 auto;display:block" onclick="startGame()"></button>
+      <label class="tog"><input type="checkbox" id="pyck" checked> <span data-k="pyshow"></span></label>
+      <button class="btn-out" id="startbtn" data-k="start" onclick="startGame()"></button>
     </div>
   </div>
 
-  <!-- Game -->
   <div id="gs" style="display:none">
     <div class="row">
-      <span id="lessonlbl" style="font-size:13px;color:var(--blue);font-weight:700"></span>
-      <label class="tog" style="margin:0"><input type="checkbox" id="pyck2" checked onchange="togglePY()"> <span data-k="pytog"></span></label>
+      <span id="lessonlbl"></span>
+      <label class="tog"><input type="checkbox" id="pyck2" checked onchange="togglePY()"> <span data-k="pytog"></span></label>
     </div>
     <div class="stats">
       <div class="st"><div class="stn" id="sw">0</div><div class="stl" data-k="stw"></div></div>
@@ -141,30 +134,28 @@ button.btng{background:var(--green)}
       <textarea id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
     </div>
     <p class="hint" data-k="hint"></p>
-    <div style="display:flex;gap:10px;margin-bottom:.5rem">
-      <button class="btn-out" id="outbtn" onclick="showResult()" disabled style="opacity:.35;margin-bottom:0;flex:1"></button>
-      <button class="btn-out" id="nextbtn" data-k="next" onclick="nextPassage()" style="margin-bottom:0;flex:0 0 auto;width:auto;padding:14px 20px;background:var(--green);letter-spacing:.5px"></button>
+    <div class="actions">
+      <button class="btn-out" id="outbtn" onclick="showResult()" disabled style="opacity:.35"></button>
+      <button class="btn-out" id="nextbtn" data-k="next" onclick="nextPassage()"></button>
     </div>
   </div>
 
-  <!-- Result -->
   <div id="rs" style="display:none">
     <div class="rc">
       <p class="rc-label" data-k="yours"></p>
-      <div class="big"><span id="rcpm" style="font-size:inherit;font-weight:inherit;color:inherit">0</span> <span data-k="unit"></span></div>
+      <div class="big"><span id="rcpm" style="font-family:inherit;font-size:inherit;font-weight:inherit;color:inherit">0</span> <span data-k="unit"></span></div>
       <p class="enc" id="renc"></p>
       <p class="meta"><span data-k="time"></span><b id="rtime">0</b><span data-k="sec"></span><span data-k="tot"></span><b id="rtot">0</b><span data-k="err"></span><b id="rerr">0</b><span data-k="acc"></span><b id="racc">－</b></p>
       <div class="btns">
         <button class="btnp" data-k="again" onclick="startGame()"></button>
-        <button class="btnp btng" data-k="next2" onclick="nextPassage()"></button>
+        <button class="btng" data-k="next2" onclick="nextPassage()"></button>
         <button class="btns2" data-k="home" onclick="goHome()"></button>
       </div>
     </div>
   </div>
+  </div>
+  <footer data-k="foot">Shelleytaiwan 製作 · 2027 · 請勿商用</footer>
 </div>
-
-<div class="foot" data-k="foot">Shelleytaiwan 製作 · 2026 · 請勿商用</div>
-
 <script>
 var PASS_T=[
   {t:"課文：友美的生日",p:"這個星期天是友美的生日，她請我、中明和國安一起去她家玩。我們送友美花、兩本中文書、兩枝可愛的小鉛筆和一個大蛋糕，她很喜歡這些禮物。友美請我們吃點心和水果，今天大家都很開心。"},
@@ -240,7 +231,7 @@ var PASS_S=[
 ];
 var PY_T={"在": "zài", "臺": "Tái", "灣": "wān", "春": "chūn", "天": "tiān", "和": "hé", "秋": "qiū", "氣": "qì", "很": "hěn", "舒": "shū", "服": "fú", "不": "bù", "冷": "lěng", "也": "yě", "熱": "rè", "可": "kě", "是": "shì", "夏": "xià", "太": "tài", "了": "le", "明": "míng", "文": "wén", "覺": "jué", "得": "de", "美": "měi", "國": "guó", "的": "de", "比": "bǐ", "他": "tā", "以": "yǐ", "出": "chū", "去": "qù", "跑": "pǎo", "步": "bù", "打": "dǎ", "網": "wǎng", "球": "qiú", "冬": "dōng", "常": "cháng", "下": "xià", "雪": "xuě", "喜": "xǐ", "歡": "huān", "時": "shí", "候": "hòu", "家": "jiā", "聽": "tīng", "音": "yīn", "樂": "yuè", "星": "xīng", "期": "qī", "二": "èr", "回": "huí", "想": "xiǎng", "給": "gěi", "人": "rén", "買": "mǎi", "禮": "lǐ", "物": "wù", "爸": "bà", "一": "yī", "個": "ge", "背": "bèi", "包": "bāo", "媽": "mā", "帽": "mào", "子": "zi", "還": "huán", "姊": "jiě", "兩": "liǎng", "盒": "hé", "巧": "qiǎo", "克": "kè", "力": "lì", "因": "yīn", "為": "wèi", "逛": "guàng", "街": "jiē", "所": "suǒ", "上": "shàng", "週": "zhōu", "末": "mò", "餐": "cān", "廳": "tīng", "吃": "chī", "飯": "fàn", "說": "shuō", "那": "nà", "酸": "suān", "辣": "là", "湯": "tāng", "紅": "hóng", "燒": "shāo", "魚": "yú", "都": "dōu", "做": "zuò", "好": "hǎo", "們": "men", "點": "diǎn", "三": "sān", "碗": "wǎn", "盤": "pán", "炒": "chǎo", "青": "qīng", "菜": "cài", "炸": "zhá", "豆": "dòu", "腐": "fǔ", "什": "shén", "麼": "me", "沒": "méi", "麗": "lì", "莎": "shā", "高": "gāo", "莉": "lì", "亞": "yà", "咖": "kā", "啡": "fēi", "店": "diàn", "蛋": "dàn", "糕": "gāo", "她": "tā", "愛": "ài", "甜": "tián", "東": "dōng", "西": "xī", "塊": "kuài", "大": "dà", "冰": "bīng", "茶": "chá", "杯": "bēi", "雞": "jī", "肉": "ròu", "牛": "niú", "奶": "nǎi", "小": "xiǎo", "今": "jīn", "百": "bǎi", "貨": "huò", "公": "gōng", "司": "sī", "條": "tiáo", "黑": "hēi", "色": "sè", "裙": "qún", "件": "jiàn", "運": "yùn", "動": "dòng", "衫": "shān", "最": "zuì", "近": "jìn", "胖": "pàng", "號": "hào", "長": "cháng", "褲": "kù", "雖": "suī", "然": "rán", "白": "bái", "看": "kàn", "貴": "guì", "信": "xìn", "用": "yòng", "卡": "kǎ", "付": "fù", "現": "xiàn", "金": "jīn", "凱": "kǎi", "住": "zhù", "區": "qū", "開": "kāi", "車": "chē", "班": "bān", "從": "cóng", "到": "dào", "鐘": "zhōng", "頭": "tóu", "搬": "bān", "南": "nán", "離": "lí", "游": "yóu", "泳": "yǒng", "池": "chí", "附": "fù", "有": "yǒu", "地": "de", "方": "fāng", "我": "wǒ", "間": "jiān", "浴": "yù", "室": "shì", "廚": "chú", "旁": "páng", "邊": "biān", "超": "chāo", "級": "jí", "市": "shì", "場": "chǎng", "對": "duì", "面": "miàn", "園": "yuán", "何": "hé", "希": "xī", "九": "jiǔ", "床": "chuáng", "先": "xiān", "洗": "xǐ", "澡": "zǎo", "帶": "dài", "狗": "gǒu", "準": "zhǔn", "備": "bèi", "早": "zǎo", "衣": "yī", "客": "kè", "玩": "wán", "電": "diàn", "腦": "nǎo", "遊": "yóu", "戲": "xì", "身": "shēn", "體": "tǐ", "肚": "dù", "痛": "tòng", "醫": "yī", "院": "yuàn", "生": "shēng", "感": "gǎn", "冒": "mào", "應": "yīng", "該": "gāi", "多": "duō", "喝": "hē", "水": "shuǐ", "休": "xiū", "息": "xí", "需": "xū", "要": "yào", "藥": "yào", "忙": "máng", "累": "lèi", "但": "dàn", "月": "yuè", "四": "sì", "假": "jiǎ", "過": "guò", "算": "suàn", "旅": "lǚ", "行": "xíng", "意": "yì", "思": "si", "興": "xìng", "散": "sàn", "聊": "liáo", "晚": "wǎn", "跟": "gēn", "起": "qǐ", "友": "yǒu", "這": "zhè", "拜": "bài", "日": "rì", "請": "qǐng", "中": "zhōng", "安": "ān", "送": "sòng", "花": "huā", "本": "běn", "書": "shū", "枝": "zhī", "鉛": "qiān", "筆": "bǐ", "些": "xiē", "心": "xīn", "果": "guǒ", "賣": "mài", "手": "shǒu", "機": "jī", "工": "gōng", "作": "zuò", "幾": "jǐ", "同": "tóng", "事": "shì", "六": "liù", "半": "bàn", "後": "hòu", "髮": "fà", "平": "píng", "汁": "zhī", "午": "wǔ", "樓": "lóu", "漢": "hàn", "堡": "bǎo", "淇": "qí", "淋": "lín", "五": "wǔ", "辦": "bàn", "差": "chà", "走": "zǒu", "十": "shí", "分": "fēn", "路": "lù", "影": "yǐng", "朋": "péng", "來": "lái", "定": "dìng", "陳": "chén", "老": "lǎo", "師": "shī", "短": "duǎn", "能": "néng", "課": "kè", "抱": "bào", "歉": "qiàn", "麻": "má", "煩": "fán", "您": "nín", "代": "dài", "謝": "xiè", "購": "gòu", "便": "pián", "又": "yòu", "省": "shěng", "只": "zhǐ", "單": "dān", "商": "shāng", "品": "pǐn", "就": "jiù", "會": "huì", "裡": "lǐ", "注": "zhù", "選": "xuǎn", "擇": "zé", "譽": "yù", "避": "bì", "免": "miǎn", "保": "bǎo", "持": "chí", "健": "jiàn", "康": "kāng", "蔬": "shū", "少": "shǎo", "油": "yóu", "膩": "nì", "食": "shí", "每": "měi", "足": "zú", "夠": "gòu", "重": "zhòng", "養": "yǎng", "成": "chéng", "良": "liáng", "飲": "yǐn", "習": "xí", "慣": "guàn", "才": "cái", "更": "gèng", "學": "xué", "外": "wài", "語": "yǔ", "耐": "nài", "法": "fǎ", "堅": "jiān", "練": "liàn", "讀": "dú", "寫": "xiě", "效": "xiào", "幫": "bāng", "助": "zhù", "提": "tí", "言": "yán", "如": "rú", "放": "fàng", "鬆": "sōng", "迎": "yíng", "接": "jiē", "新": "xīn", "減": "jiǎn", "使": "shǐ", "塑": "sù", "膠": "jiāo", "袋": "dài", "隨": "suí", "關": "guān", "燈": "dēng", "節": "jié", "約": "yuē", "垃": "lā", "圾": "jī", "類": "lèi", "份": "fèn", "變": "biàn", "乾": "gān", "淨": "jìng", "建": "jiàn", "築": "zhú", "參": "cān", "觀": "guān", "博": "bó", "館": "guǎn", "拍": "pāi", "照": "zhào", "片": "piàn", "望": "wàng", "次": "cì", "再": "zài", "合": "hé", "理": "lǐ", "排": "pái", "率": "lǜ", "把": "bǎ", "情": "qíng", "完": "wán", "處": "chǔ", "浪": "làng", "費": "fèi", "義": "yì", "活": "huó", "已": "yǐ", "經": "jīng", "缺": "quē", "具": "jù", "聯": "lián", "絡": "luò", "查": "chá", "資": "zī", "料": "liào", "錢": "qián", "控": "kòng", "制": "zhì", "護": "hù", "眼": "yǎn", "睛": "jīng", "試": "shì", "穿": "chuān", "著": "zhe", "整": "zhěng", "齊": "qí", "態": "tài", "度": "dù", "自": "zì", "答": "dá", "問": "wèn", "題": "tí", "清": "qīng", "楚": "chǔ", "誠": "chéng", "實": "shí", "前": "qián", "解": "jiě", "景": "jǐng", "介": "jiè", "紹": "shào", "讓": "ràng", "印": "yìn", "象": "xiàng", "數": "shù", "銀": "yín", "戶": "hù", "證": "zhèng", "章": "zhāng", "填": "tián", "表": "biǎo", "格": "gé", "你": "nǐ", "張": "zhāng", "款": "kuǎn", "設": "shè", "密": "mì", "碼": "mǎ", "記": "jì", "告": "gào", "訴": "sù", "別": "bié", "化": "huà", "卻": "què", "門": "mén", "套": "tào", "預": "yù", "報": "bào", "交": "jiāo", "通": "tōng", "進": "jìn", "鄰": "lín", "居": "jū", "圖": "tú", "靜": "jìng", "借": "jiè", "按": "àn", "歸": "guī", "閱": "yuè", "增": "zēng", "強": "qiáng", "改": "gǎi", "善": "shàn", "受": "shòu", "或": "huò", "瑜": "yú", "伽": "jiā", "錯": "cuò", "壞": "huài", "話": "huà", "傅": "fù", "修": "xiū", "檢": "jiǎn", "線": "xiàn", "快": "kuài", "簡": "jiǎn", "己": "jǐ", "決": "jué", "捷": "jié", "騎": "qí", "宜": "yí", "塞": "sāi", "根": "gēn", "據": "jù", "距": "jù", "適": "shì", "式": "shì", "派": "pài", "唱": "chàng", "收": "shōu", "非": "fēi", "難": "nán", "忘": "wàng", "發": "fā", "咳": "ké", "嗽": "sòu", "嚴": "yán", "病": "bìng", "找": "zhǎo", "招": "zhāo", "聘": "pìn", "訊": "xùn", "履": "lǚ", "歷": "lì", "投": "tóu", "積": "jī", "極": "jí", "之": "zhī", "溝": "gōu", "互": "hù", "相": "xiāng", "見": "jiàn", "討": "tǎo", "論": "lùn", "吵": "chǎo", "架": "jià", "庭": "tíng", "係": "xì", "它": "tā", "年": "nián", "房": "fáng", "歌": "gē", "治": "zhì", "洲": "zhōu", "海": "hǎi", "較": "jiào", "遠": "yuǎn"};
 var PY_S={"这": "zhè", "个": "ge", "星": "xīng", "期": "qī", "天": "tiān", "是": "shì", "友": "yǒu", "美": "měi", "的": "de", "生": "shēng", "日": "rì", "她": "tā", "请": "qǐng", "我": "wǒ", "中": "zhōng", "明": "míng", "和": "hé", "国": "guó", "安": "ān", "一": "yī", "起": "qǐ", "去": "qù", "家": "jiā", "玩": "wán", "们": "men", "送": "sòng", "花": "huā", "两": "liǎng", "本": "běn", "文": "wén", "书": "shū", "枝": "zhī", "可": "kě", "爱": "ài", "小": "xiǎo", "铅": "qiān", "笔": "bǐ", "大": "dà", "蛋": "dàn", "糕": "gāo", "很": "hěn", "喜": "xǐ", "欢": "huān", "些": "xiē", "礼": "lǐ", "物": "wù", "吃": "chī", "点": "diǎn", "心": "xīn", "水": "shuǐ", "果": "guǒ", "今": "jīn", "都": "dōu", "开": "kāi", "高": "gāo", "莉": "lì", "亚": "yà", "在": "zài", "卖": "mài", "手": "shǒu", "机": "jī", "公": "gōng", "司": "sī", "工": "gōng", "作": "zuò", "有": "yǒu", "三": "sān", "十": "shí", "几": "jǐ", "人": "rén", "台": "Tái", "湾": "wān", "同": "tóng", "事": "shì", "跟": "gēn", "他": "tā", "说": "shuō", "早": "zǎo", "上": "shàng", "六": "liù", "半": "bàn", "床": "chuáng", "以": "yǐ", "后": "hòu", "先": "xiān", "洗": "xǐ", "澡": "zǎo", "头": "tóu", "发": "fā", "然": "rán", "饭": "fàn", "平": "píng", "常": "cháng", "喝": "hē", "杯": "bēi", "汁": "zhī", "了": "le", "车": "chē", "班": "bān", "午": "wǔ", "休": "xiū", "息": "xí", "时": "shí", "候": "hòu", "楼": "lóu", "餐": "cān", "厅": "tīng", "汉": "hàn", "堡": "bǎo", "乐": "yuè", "还": "huán", "冰": "bīng", "淇": "qí", "淋": "lín", "五": "wǔ", "下": "xià", "离": "lí", "办": "bàn", "室": "shì", "到": "dào", "带": "dài", "狗": "gǒu", "出": "chū", "散": "sàn", "步": "bù", "差": "chà", "不": "bù", "多": "duō", "走": "zǒu", "二": "èr", "分": "fēn", "钟": "zhōng", "回": "huí", "做": "zuò", "晚": "wǎn", "何": "hé", "希": "xī", "听": "tīng", "音": "yīn", "看": "kàn", "网": "wǎng", "路": "lù", "电": "diàn", "影": "yǐng", "脑": "nǎo", "游": "yóu", "戏": "xì", "朋": "péng", "要": "yào", "来": "lái", "得": "de", "准": "zhǔn", "备": "bèi", "所": "suǒ", "周": "zhōu", "末": "mò", "定": "dìng", "忙": "máng", "陈": "chén", "老": "lǎo", "师": "shī", "好": "hǎo", "意": "yì", "思": "si", "感": "gǎn", "冒": "mào", "假": "jiǎ", "能": "néng", "课": "kè", "抱": "bào", "歉": "qiàn", "麻": "má", "烦": "fán", "您": "nín", "代": "dài", "对": "duì", "谢": "xiè", "春": "chūn", "秋": "qiū", "气": "qì", "舒": "shū", "服": "fú", "冷": "lěng", "也": "yě", "热": "rè", "夏": "xià", "太": "tài", "觉": "jué", "比": "bǐ", "跑": "pǎo", "打": "dǎ", "球": "qiú", "冬": "dōng", "雪": "xuě", "想": "xiǎng", "给": "gěi", "买": "mǎi", "爸": "bà", "背": "bèi", "包": "bāo", "妈": "mā", "帽": "mào", "子": "zi", "姊": "jiě", "盒": "hé", "巧": "qiǎo", "克": "kè", "力": "lì", "因": "yīn", "为": "wèi", "逛": "guàng", "街": "jiē", "丽": "lì", "莎": "shā", "那": "nà", "酸": "suān", "辣": "là", "汤": "tāng", "红": "hóng", "烧": "shāo", "鱼": "yú", "碗": "wǎn", "盘": "pán", "炒": "chǎo", "青": "qīng", "菜": "cài", "炸": "zhá", "豆": "dòu", "腐": "fǔ", "什": "shén", "么": "me", "没": "méi", "咖": "kā", "啡": "fēi", "店": "diàn", "甜": "tián", "东": "dōng", "西": "xī", "块": "kuài", "茶": "chá", "鸡": "jī", "肉": "ròu", "治": "zhì", "只": "zhǐ", "牛": "niú", "奶": "nǎi", "百": "bǎi", "货": "huò", "条": "tiáo", "黑": "hēi", "色": "sè", "裙": "qún", "件": "jiàn", "运": "yùn", "动": "dòng", "衫": "shān", "最": "zuì", "近": "jìn", "胖": "pàng", "号": "hào", "长": "cháng", "裤": "kù", "虽": "suī", "白": "bái", "贵": "guì", "凯": "kǎi", "现": "xiàn", "住": "zhù", "区": "qū", "南": "nán", "从": "cóng", "远": "yuǎn", "搬": "bān", "里": "lǐ", "较": "jiào", "附": "fù", "泳": "yǒng", "池": "chí", "地": "de", "方": "fāng", "房": "fáng", "间": "jiān", "浴": "yù", "厨": "chú", "旁": "páng", "边": "biān", "超": "chāo", "级": "jí", "市": "shì", "场": "chǎng", "面": "miàn", "园": "yuán", "聊": "liáo", "九": "jiǔ", "衣": "yī", "客": "kè", "身": "shēn", "体": "tǐ", "肚": "dù", "痛": "tòng", "医": "yī", "院": "yuàn", "应": "yīng", "该": "gāi", "但": "dàn", "需": "xū", "药": "yào", "累": "lèi", "月": "yuè", "四": "sì", "过": "guò", "洲": "zhōu", "算": "suàn", "旅": "lǚ", "行": "xíng", "年": "nián", "兴": "xìng", "购": "gòu", "便": "pián", "又": "yòu", "省": "shěng", "用": "yòng", "单": "dān", "商": "shāng", "品": "pǐn", "就": "jiù", "会": "huì", "注": "zhù", "选": "xuǎn", "择": "zé", "信": "xìn", "誉": "yù", "避": "bì", "免": "miǎn", "保": "bǎo", "持": "chí", "健": "jiàn", "康": "kāng", "蔬": "shū", "少": "shǎo", "油": "yóu", "腻": "nì", "食": "shí", "每": "měi", "足": "zú", "够": "gòu", "重": "zhòng", "养": "yǎng", "成": "chéng", "良": "liáng", "饮": "yǐn", "习": "xí", "惯": "guàn", "才": "cái", "更": "gèng", "学": "xué", "外": "wài", "语": "yǔ", "耐": "nài", "法": "fǎ", "坚": "jiān", "练": "liàn", "读": "dú", "写": "xiě", "效": "xiào", "或": "huò", "帮": "bāng", "助": "zhù", "提": "tí", "言": "yán", "如": "rú", "放": "fàng", "松": "sōng", "迎": "yíng", "接": "jiē", "新": "xīn", "减": "jiǎn", "使": "shǐ", "塑": "sù", "胶": "jiāo", "袋": "dài", "随": "suí", "关": "guān", "灯": "dēng", "节": "jié", "约": "yuē", "垃": "lā", "圾": "jī", "类": "lèi", "份": "fèn", "变": "biàn", "干": "gān", "净": "jìng", "海": "hǎi", "建": "jiàn", "筑": "zhú", "参": "cān", "观": "guān", "博": "bó", "馆": "guǎn", "拍": "pāi", "照": "zhào", "片": "piàn", "望": "wàng", "次": "cì", "再": "zài", "合": "hé", "理": "lǐ", "排": "pái", "率": "lǜ", "把": "bǎ", "情": "qíng", "完": "wán", "处": "chǔ", "浪": "làng", "费": "fèi", "义": "yì", "活": "huó", "已": "yǐ", "经": "jīng", "缺": "quē", "具": "jù", "它": "tā", "联": "lián", "络": "luò", "查": "chá", "资": "zī", "料": "liào", "付": "fù", "钱": "qián", "控": "kòng", "制": "zhì", "护": "hù", "眼": "yǎn", "睛": "jīng", "试": "shì", "穿": "chuān", "著": "zhe", "整": "zhěng", "齐": "qí", "态": "tài", "度": "dù", "自": "zì", "答": "dá", "问": "wèn", "题": "tí", "清": "qīng", "楚": "chǔ", "诚": "chéng", "实": "shí", "前": "qián", "解": "jiě", "景": "jǐng", "介": "jiè", "绍": "shào", "让": "ràng", "印": "yìn", "象": "xiàng", "数": "shù", "银": "yín", "户": "hù", "证": "zhèng", "章": "zhāng", "填": "tián", "表": "biǎo", "格": "gé", "你": "nǐ", "张": "zhāng", "款": "kuǎn", "卡": "kǎ", "设": "shè", "密": "mì", "码": "mǎ", "记": "jì", "告": "gào", "诉": "sù", "别": "bié", "化": "huà", "却": "què", "门": "mén", "套": "tào", "预": "yù", "报": "bào", "交": "jiāo", "通": "tōng", "进": "jìn", "邻": "lín", "居": "jū", "图": "tú", "静": "jìng", "借": "jiè", "按": "àn", "归": "guī", "阅": "yuè", "增": "zēng", "强": "qiáng", "改": "gǎi", "善": "shàn", "受": "shòu", "瑜": "yú", "伽": "jiā", "错": "cuò", "坏": "huài", "话": "huà", "傅": "fù", "修": "xiū", "检": "jiǎn", "线": "xiàn", "快": "kuài", "简": "jiǎn", "己": "jǐ", "决": "jué", "捷": "jié", "骑": "qí", "宜": "yí", "塞": "sāi", "根": "gēn", "据": "jù", "距": "jù", "适": "shì", "式": "shì", "派": "pài", "唱": "chàng", "歌": "gē", "收": "shōu", "非": "fēi", "难": "nán", "忘": "wàng", "咳": "ké", "嗽": "sòu", "严": "yán", "病": "bìng", "找": "zhǎo", "招": "zhāo", "聘": "pìn", "讯": "xùn", "履": "lǚ", "历": "lì", "投": "tóu", "积": "jī", "极": "jí", "之": "zhī", "沟": "gōu", "互": "hù", "相": "xiāng", "见": "jiàn", "讨": "tǎo", "论": "lùn", "吵": "chǎo", "架": "jià", "庭": "tíng", "系": "xì"};
-var UI={tc:{"sub": "", "hint": "打對→藍色 ✦ 打錯→紅色，繼續打下一個字 ✦ 標點自動跳過 ✦ 打完整篇文章後按輸出", "ph": "點這裡，用拼音輸入法打字…", "pytog": "拼音", "stw": "已打字數", "ste": "錯誤次數", "sta": "正確率", "stp": "完成進度", "out": "輸出成績（打完全篇再按）", "outdone": "🎉 輸出成績！", "next": "換下一篇 ↻", "yours": "你的成績", "unit": "字／分鐘", "time": "用時：", "tot": "　總字數：", "err": "　錯誤：", "acc": "　正確率：", "sec": "秒", "again": "再練一次", "next2": "換下一篇", "home": "回主畫面", "m0": "加油！繼續練習，你一定會越來越快的！💪", "m1": "不錯的開始！繼續努力，進步空間很大！🌱", "m2": "很好！你已掌握基本的中文輸入技巧！👍", "m3": "相當流暢！你的中文打字越來越厲害了！🌟", "m4": "太棒了！已達進階水準，繼續保持！🏆", "m5": "驚人的速度！你是中文打字高手！🚀", "m6": " 記得注意正確率喔！", "foot": "Shelleytaiwan 製作 · 2026 · 請勿商用", "start": "開始練習", "pyshow": "顯示拼音", "lessonsub": "僑委會《來！學華語》課文", "title": "中文打字練習 ✦", "intro": "打對的字馬上變<span class=\"c-ok\">藍色</span>，打錯變<span class=\"c-bad\">紅色</span><br>打完整篇文章，按「輸出成績」看速度和評語"},sc:{"sub": "", "hint": "打对→蓝色 ✦ 打错→红色，继续打下一个字 ✦ 标点自动跳过 ✦ 打完整篇文章后按输出", "ph": "点这里，用拼音输入法打字…", "pytog": "拼音", "stw": "已打字数", "ste": "错误次数", "sta": "正确率", "stp": "完成进度", "out": "输出成绩（打完全篇再按）", "outdone": "🎉 输出成绩！", "next": "换下一篇 ↻", "yours": "你的成绩", "unit": "字／分钟", "time": "用时：", "tot": "　总字数：", "err": "　错误：", "acc": "　正确率：", "sec": "秒", "again": "再练一次", "next2": "换下一篇", "home": "回主画面", "m0": "加油！继续练习，你一定会越来越快的！💪", "m1": "不错的开始！继续努力，进步空间很大！🌱", "m2": "很好！你已掌握基本的中文输入技巧！👍", "m3": "相当流畅！你的中文打字越来越厉害了！🌟", "m4": "太棒了！已达进阶水准，继续保持！🏆", "m5": "惊人的速度！你是中文打字高手！🚀", "m6": " 记得注意正确率喔！", "foot": "Shelleytaiwan 制作 · 2026 · 请勿商用", "start": "开始练习", "pyshow": "显示拼音", "lessonsub": "侨委会《来！学华语》课文", "title": "中文打字练习 ✦", "intro": "打对的字马上变<span class=\"c-ok\">蓝色</span>，打错变<span class=\"c-bad\">红色</span><br>打完整篇文章，按“输出成绩”看速度和评语"}};
+var UI={tc:{"back": "← 返回主頁", "sub": "", "hint": "打對的字變淡色，打錯變紅色，繼續打下一個字；標點自動跳過；打完整篇文章後按輸出。", "ph": "點這裡，用拼音輸入法打字…", "pytog": "拼音", "stw": "已打字數", "ste": "錯誤次數", "sta": "正確率", "stp": "完成進度", "out": "輸出成績（打完全篇再按）", "outdone": "輸出成績！", "next": "換下一篇", "yours": "你的成績", "unit": "字／分鐘", "time": "用時：", "tot": "　總字數：", "err": "　錯誤：", "acc": "　正確率：", "sec": "秒", "again": "再練一次", "next2": "換下一篇", "home": "回主畫面", "m0": "加油！繼續練習，你一定會越來越快的！", "m1": "不錯的開始！繼續努力，進步空間很大！", "m2": "很好！你已掌握基本的中文輸入技巧！", "m3": "相當流暢！你的中文打字越來越厲害了！", "m4": "太棒了！已達進階水準，繼續保持！", "m5": "驚人的速度！你是中文打字高手！", "m6": " 記得注意正確率喔！", "foot": "Shelleytaiwan 製作 · 2027 · 請勿商用", "start": "開始練習", "pyshow": "顯示拼音", "lessonsub": "僑委會《來！學華語》課文", "title": "中文打字練習", "intro": "打對的字馬上變<span class=\"c-ok\">淡色</span>，打錯變<span class=\"c-bad\">紅色</span><br>打完整篇文章，按「輸出成績」看速度和評語"},sc:{"back": "← 返回主页", "sub": "", "hint": "打对的字变淡色，打错变红色，继续打下一个字；标点自动跳过；打完整篇文章后按输出。", "ph": "点这里，用拼音输入法打字…", "pytog": "拼音", "stw": "已打字数", "ste": "错误次数", "sta": "正确率", "stp": "完成进度", "out": "输出成绩（打完全篇再按）", "outdone": "输出成绩！", "next": "换下一篇", "yours": "你的成绩", "unit": "字／分钟", "time": "用时：", "tot": "　总字数：", "err": "　错误：", "acc": "　正确率：", "sec": "秒", "again": "再练一次", "next2": "换下一篇", "home": "回主画面", "m0": "加油！继续练习，你一定会越来越快的！", "m1": "不错的开始！继续努力，进步空间很大！", "m2": "很好！你已掌握基本的中文输入技巧！", "m3": "相当流畅！你的中文打字越来越厉害了！", "m4": "太棒了！已达进阶水准，继续保持！", "m5": "惊人的速度！你是中文打字高手！", "m6": " 记得注意正确率喔！", "foot": "Shelleytaiwan 制作 · 2027 · 请勿商用", "start": "开始练习", "pyshow": "显示拼音", "lessonsub": "侨委会《来！学华语》课文", "title": "中文打字练习", "intro": "打对的字马上变<span class=\"c-ok\">淡色</span>，打错变<span class=\"c-bad\">红色</span><br>打完整篇文章，按“输出成绩”看速度和评语"}};
 var lang="tc",PASSAGES=PASS_T,PY=PY_T;
 var pollTimer=null;
 var startTime=null,totTyped=0,errTyped=0,corrTyped=0,active=false;
@@ -265,7 +256,7 @@ function applyUI(){
   for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-k");if(T[k]!==undefined)els[i].textContent=T[k];}
   document.getElementById("intro").innerHTML=T.intro;
   document.getElementById("inp").placeholder=T.ph;
-  document.title=T.title.replace(" ✦","");
+  document.title=T.title;
   var ob=document.getElementById("outbtn");
   ob.textContent=ob.disabled?T.out:T.outdone;
 }
